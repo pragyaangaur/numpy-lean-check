@@ -1,6 +1,6 @@
 """Build docs/index.html, the article page, from docs/article.md.
 
-The Markdown is rendered by GitHub's own renderer through the gh command line tool, so the page shows the same code blocks and links as the repository does. GitHub Pages serves the docs folder at pragyaangaur.dev/NumPy-Lean-Check/.
+The Markdown is rendered by GitHub's own renderer through the gh command line tool, so the page shows the same code blocks and links as the repository does. GitHub Pages serves the docs folder at pragyaangaur.dev/numpy-lean-check/.
 """
 import html
 import os
@@ -9,7 +9,7 @@ import subprocess
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOCS = os.path.join(ROOT, "docs")
-URL = "https://pragyaangaur.dev/NumPy-Lean-Check/"
+URL = "https://pragyaangaur.dev/numpy-lean-check/"
 FONTS = "https://pragyaangaur.dev/assets/fonts/"
 
 CSS = """
@@ -79,7 +79,7 @@ def main():
 <body>
 <main>
 {body}
-<footer>Written by <a href="https://pragyaangaur.dev/">Pragyaan Gaur</a>. The code, the proofs and every bug record are in the <a href="https://github.com/pragyaangaur/NumPy-Lean-Check">NumPy-Lean-Check repository</a>.</footer>
+<footer>Written by <a href="https://pragyaangaur.dev/">Pragyaan Gaur</a>. The code, the proofs and every bug record are in the <a href="https://github.com/pragyaangaur/numpy-lean-check">NumPy-Lean-Check repository</a>.</footer>
 </main>
 </body>
 </html>

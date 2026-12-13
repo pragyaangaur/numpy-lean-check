@@ -7,12 +7,12 @@
 <title>I copied part of NumPy into a proof checker, and it found 55 bugs | Pragyaan Gaur</title>
 <meta name="description" content="I copied part of NumPy&#x27;s C code into the Lean 4 proof checker, raced it against the real library 7.5 million times and proved claims about it. It found 55 bugs, and 26 had never been reported.">
 <meta name="author" content="Pragyaan Gaur">
-<link rel="canonical" href="https://pragyaangaur.dev/NumPy-Lean-Check/">
+<link rel="canonical" href="https://pragyaangaur.dev/numpy-lean-check/">
 <meta property="og:type" content="article">
 <meta property="og:title" content="I copied part of NumPy into a proof checker, and it found 55 bugs">
 <meta property="og:description" content="I copied part of NumPy&#x27;s C code into the Lean 4 proof checker, raced it against the real library 7.5 million times and proved claims about it. It found 55 bugs, and 26 had never been reported.">
-<meta property="og:url" content="https://pragyaangaur.dev/NumPy-Lean-Check/">
-<meta property="og:image" content="https://pragyaangaur.dev/NumPy-Lean-Check/images/og.png">
+<meta property="og:url" content="https://pragyaangaur.dev/numpy-lean-check/">
+<meta property="og:image" content="https://pragyaangaur.dev/numpy-lean-check/images/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="https://pragyaangaur.dev/favicon.png">
 <style>
@@ -42,7 +42,7 @@ footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule); c
 <body>
 <main>
 <h1>I copied part of NumPy into a proof checker, and it found 55 bugs</h1>
-<p><em>November 2026. The code and every bug record are at <a href="https://github.com/pragyaangaur/NumPy-Lean-Check">github.com/pragyaangaur/NumPy-Lean-Check</a>.</em></p>
+<p><em>November 2026. The code and every bug record are at <a href="https://github.com/pragyaangaur/numpy-lean-check">github.com/pragyaangaur/numpy-lean-check</a>.</em></p>
 <p>Here is one line of NumPy 2.5.4, the current release of the library that most of scientific Python runs on:</p>
 <div class="highlight highlight-source-python"><pre class="notranslate"><span class="pl-c1">&gt;</span><span class="pl-c1">&gt;&gt;</span> <span class="pl-k">import</span> <span class="pl-s1">numpy</span> <span class="pl-k">as</span> <span class="pl-s1">np</span>
 <span class="pl-c1">&gt;</span><span class="pl-c1">&gt;&gt;</span> <span class="pl-s1">np</span>.<span class="pl-c1">bincount</span>([<span class="pl-c1">2</span><span class="pl-c1">**</span><span class="pl-c1">63</span> <span class="pl-c1">-</span> <span class="pl-c1">1</span>])
@@ -92,12 +92,12 @@ footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid var(--rule); c
 <p>I filed the <code class="notranslate">bincount</code> bug as its own issue, <a href="https://github.com/numpy/numpy/issues/33305" data-hovercard-type="issue" data-hovercard-url="/numpy/numpy/issues/33305/hovercard">numpy/numpy#33305</a>, and sent a fix in <a href="https://github.com/numpy/numpy/pull/33306" data-hovercard-type="pull_request" data-hovercard-url="/numpy/numpy/pull/33306/hovercard">numpy/numpy#33306</a>. The fix adds one check before the length is computed. When the largest input is the biggest possible 64-bit integer, <code class="notranslate">bincount</code> now raises a <code class="notranslate">ValueError</code> instead of writing outside its buffer, and a new test makes sure it stays that way. The pull request is waiting for review.</p>
 <p>I asked for #33299 to stay open so that other people can find the remaining 25 new bugs.</p>
 <h2>If you want to fix one</h2>
-<p>You are welcome to take any of the bugs and send the fix to NumPy yourself, and you do not need to ask me first. The <a href="https://github.com/pragyaangaur/NumPy-Lean-Check/blob/main/bugs/FINDINGS.md">findings table</a> lists every record with its upstream status, so start with one marked NEW. Each record in <a href="https://github.com/pragyaangaur/NumPy-Lean-Check/tree/main/bugs"><code class="notranslate">bugs/</code></a> names the C function and line it comes from, and each has a short script in <code class="notranslate">bugs/repro/</code> that shows the bug on a real NumPy install.</p>
+<p>You are welcome to take any of the bugs and send the fix to NumPy yourself, and you do not need to ask me first. The <a href="https://github.com/pragyaangaur/numpy-lean-check/blob/main/bugs/FINDINGS.md">findings table</a> lists every record with its upstream status, so start with one marked NEW. Each record in <a href="https://github.com/pragyaangaur/numpy-lean-check/tree/main/bugs"><code class="notranslate">bugs/</code></a> names the C function and line it comes from, and each has a short script in <code class="notranslate">bugs/repro/</code> that shows the bug on a real NumPy install.</p>
 <p>Before you file anything, run the script against NumPy's main branch, because some bugs get fixed between releases. Then follow the maintainers' advice above: one bug per issue, a small pull request with a regression test, and a description you wrote yourself. Please read <a href="https://numpy.org/devdocs/dev/ai_policy.html" rel="nofollow">NumPy's AI policy</a> too, since it asks you to disclose any AI use and to write issues and pull requests in your own words. It would help if you mention the record and link this repository, so that others do not pick the same bug.</p>
 <h2>What it does not show</h2>
 <p>A proof is only as good as the copy it is about. The race in step 3 is strong evidence that the Lean copy matches NumPy, but it is not a proof that it matches. Every bug is therefore also confirmed by running real NumPy, and that check is the one I trust. The model covers a small part of the library, and it says nothing about floating point maths, linear algebra or anything else I left out. "New" means my searches found no earlier report, and GitHub's search is weak, so some of the 26 may turn out to be known.</p>
-<p>The whole project took one day on a laptop. The code, the proofs, the 55 bug records and a script that reruns every reproducer are in the <a href="https://github.com/pragyaangaur/NumPy-Lean-Check">repository</a>.</p>
-<footer>Written by <a href="https://pragyaangaur.dev/">Pragyaan Gaur</a>. The code, the proofs and every bug record are in the <a href="https://github.com/pragyaangaur/NumPy-Lean-Check">NumPy-Lean-Check repository</a>.</footer>
+<p>The whole project took one day on a laptop. The code, the proofs, the 55 bug records and a script that reruns every reproducer are in the <a href="https://github.com/pragyaangaur/numpy-lean-check">repository</a>.</p>
+<footer>Written by <a href="https://pragyaangaur.dev/">Pragyaan Gaur</a>. The code, the proofs and every bug record are in the <a href="https://github.com/pragyaangaur/numpy-lean-check">NumPy-Lean-Check repository</a>.</footer>
 </main>
 </body>
 </html>

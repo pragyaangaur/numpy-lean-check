@@ -1,6 +1,6 @@
 # I copied part of NumPy into a proof checker, and it found 55 bugs
 
-*November 2026. The code and every bug record are at [github.com/pragyaangaur/NumPy-Lean-Check](https://github.com/pragyaangaur/NumPy-Lean-Check).*
+*November 2026. The code and every bug record are at [github.com/pragyaangaur/numpy-lean-check](https://github.com/pragyaangaur/numpy-lean-check).*
 
 Here is one line of NumPy 2.5.4, the current release of the library that most of scientific Python runs on:
 
@@ -73,7 +73,7 @@ I asked for #33299 to stay open so that other people can find the remaining 25 n
 
 ## If you want to fix one
 
-You are welcome to take any of the bugs and send the fix to NumPy yourself, and you do not need to ask me first. The [findings table](https://github.com/pragyaangaur/NumPy-Lean-Check/blob/main/bugs/FINDINGS.md) lists every record with its upstream status, so start with one marked NEW. Each record in [`bugs/`](https://github.com/pragyaangaur/NumPy-Lean-Check/tree/main/bugs) names the C function and line it comes from, and each has a short script in `bugs/repro/` that shows the bug on a real NumPy install.
+You are welcome to take any of the bugs and send the fix to NumPy yourself, and you do not need to ask me first. The [findings table](https://github.com/pragyaangaur/numpy-lean-check/blob/main/bugs/FINDINGS.md) lists every record with its upstream status, so start with one marked NEW. Each record in [`bugs/`](https://github.com/pragyaangaur/numpy-lean-check/tree/main/bugs) names the C function and line it comes from, and each has a short script in `bugs/repro/` that shows the bug on a real NumPy install.
 
 Before you file anything, run the script against NumPy's main branch, because some bugs get fixed between releases. Then follow the maintainers' advice above: one bug per issue, a small pull request with a regression test, and a description you wrote yourself. Please read [NumPy's AI policy](https://numpy.org/devdocs/dev/ai_policy.html) too, since it asks you to disclose any AI use and to write issues and pull requests in your own words. It would help if you mention the record and link this repository, so that others do not pick the same bug.
 
@@ -81,4 +81,4 @@ Before you file anything, run the script against NumPy's main branch, because so
 
 A proof is only as good as the copy it is about. The race in step 3 is strong evidence that the Lean copy matches NumPy, but it is not a proof that it matches. Every bug is therefore also confirmed by running real NumPy, and that check is the one I trust. The model covers a small part of the library, and it says nothing about floating point maths, linear algebra or anything else I left out. "New" means my searches found no earlier report, and GitHub's search is weak, so some of the 26 may turn out to be known.
 
-The whole project took one day on a laptop. The code, the proofs, the 55 bug records and a script that reruns every reproducer are in the [repository](https://github.com/pragyaangaur/NumPy-Lean-Check).
+The whole project took one day on a laptop. The code, the proofs, the 55 bug records and a script that reruns every reproducer are in the [repository](https://github.com/pragyaangaur/numpy-lean-check).
